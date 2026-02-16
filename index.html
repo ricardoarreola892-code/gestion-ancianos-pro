@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestor de Reuniones Pro</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="container">
+        <header>
+            <h1>🏛️ Control de Reuniones de Ancianos</h1>
+            <p class="subtitle">Gestión teocrática eficiente y organizada</p>
+        </header>
+
+        <section id="schedule-section" class="card">
+            <h2>📅 Programar Próxima Reunión</h2>
+            <form id="formSchedule" class="grid-form">
+                <div class="input-row">
+                    <div class="input-group">
+                        <label for="eventDate">Fecha y Hora</label>
+                        <input type="datetime-local" id="eventDate" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="eventDuration">Duración (min)</label>
+                        <input type="number" id="eventDuration" value="120" min="1" required>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label for="eventNotes">Notas adicionales</label>
+                    <input type="text" id="eventNotes" placeholder="Ej: Traer informes de servicio">
+                </div>
+                <button type="submit" class="btn btn-primary">📅 Guardar y Generar Evento</button>
+            </form>
+            <ul id="listaEventos" class="item-list"></ul>
+        </section>
+
+        <section id="timer-section" class="card">
+            <h2>⏱️ Control de Tiempo (Máx. 2h)</h2>
+            <div class="timer-display" id="timerDisplay" role="timer">00:00:00</div>
+            <div class="button-group">
+                <button id="btnStart" class="btn btn-success">Iniciar Reunión</button>
+                <button id="btnStop" class="btn btn-warning">Pausar / Orar</button>
+                <button id="btnReset" class="btn btn-outline">Reiniciar</button>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>📝 Preparar Agenda</h2>
+            <form id="formAgenda" class="grid-form">
+                <div class="input-group">
+                    <label for="tema">Punto a tratar</label>
+                    <input type="text" id="tema" placeholder="Ej: Capacitación de varones" required>
+                </div>
+                <div class="input-group">
+                    <label for="ref">Referencia / Recomendación</label>
+                    <input type="text" id="ref" placeholder="Ej: od cap. 12 párrs. 12-15">
+                </div>
+                <div class="input-group">
+                    <label for="presentador">Presentador</label>
+                    <input type="text" id="presentador" placeholder="Nombre del anciano" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Añadir a la Agenda</button>
+            </form>
+            <ul id="listaAgenda" class="item-list"></ul>
+        </section>
+
+        <section class="card">
+            <h2>✅ Decisiones y Seguimiento</h2>
+            <form id="formDecision" class="grid-form">
+                <div class="input-group">
+                    <label for="decision">Acuerdo Unánime</label>
+                    <textarea id="decision" rows="2" placeholder="Describa la decisión tomada..." required></textarea>
+                </div>
+                <div class="input-group">
+                    <label for="responsable">Responsable</label>
+                    <input type="text" id="responsable" placeholder="Hermano encargado" required>
+                </div>
+                <button type="submit" class="btn btn-dark">Registrar Decisión</button>
+            </form>
+            <ul id="listaDecisiones" class="item-list"></ul>
+        </section>
+
+        <section class="card share-section">
+            <h2>📄 Finalizar y Compartir</h2>
+            <div class="button-group">
+                <button id="btnPDF" class="btn btn-dark">📥 Generar Acta PDF</button>
+                <button id="btnWSP" class="btn btn-success">💬 Compartir por WhatsApp</button>
+            </div>
+        </section>
+
+        <footer class="info-box">
+            <h3>📌 Recordatorios Clave</h3>
+            <ul>
+                <li><strong>Unanimidad:</strong> Busquen decisiones basadas en la Biblia (Párrafo 7).</li>
+                <li><strong>Próxima Reunión:</strong> 3 meses tras la visita del SC (Párrafo 2).</li>
+            </ul>
+            <button id="btnClearData" class="btn-text">Limpiar todos los datos</button>
+        </footer>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>
